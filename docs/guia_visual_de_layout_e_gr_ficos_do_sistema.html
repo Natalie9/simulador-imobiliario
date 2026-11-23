@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Visual: Arquitetura de UI & Gráficos do Sistema</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .blueprint-grid {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-100 selection:text-slate-900">
+
+  <!-- Cabeçalho do Design System / Blueprint -->
+  <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest rounded bg-purple-600 text-white">Design Blueprint v1.0</span>
+          <span class="text-xs text-slate-400">Especificação de Interface & Visualização de Dados</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold text-white mt-1">Guia Visual: Layout do Sistema & Gráficos Sugeridos</h1>
+      </div>
+      <nav class="flex flex-wrap gap-2 text-xs">
+        <a href="#wireframe-layout" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">1. Arquitetura de Layout</a>
+        <a href="#charts-gallery" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">2. Os 4 Gráficos Essenciais</a>
+        <a href="#tokens-states" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">3. Estados & Alertas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- ======================================================================= -->
+    <!-- SEÇÃO 1: ARQUITETURA DE LAYOUT (WIREFRAME ESTRUTURAL)                   -->
+    <!-- ======================================================================= -->
+    <section id="wireframe-layout" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700">01 • Estrutura de Tela (Desktop & Tablet)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Layout "Cockpit de Decisão" em 3 Zonas Funcionais</h2>
+          <p class="text-sm text-slate-600 mt-1">Separação clara entre <strong>Variáveis de Controle</strong> (esquerda), <strong>Indicadores de Impacto Imediato</strong> (topo direito) e <strong>Visualizações Analíticas</strong> (centro/base).</p>
+        </div>
+      </div>
+
+      <!-- Mockup Interativo do Wireframe -->
+      <div class="blueprint-grid rounded-3xl p-4 sm:p-6 border-2 border-slate-300 bg-slate-100/80 shadow-inner">
+        <div class="bg-white rounded-2xl border border-slate-300 shadow-lg overflow-hidden">
+          
+          <!-- Zona A: Topbar de Contexto e Presets -->
+          <div class="bg-slate-900 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-bold tracking-wide uppercase text-slate-300">Zona A • Barra de Contexto & Cenários Rápidos</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">Ativo: R$ 520k</span>
+              <span class="px-2.5 py-1 rounded bg-purple-600 text-white font-bold">Preset: Meta R$ 9k</span>
+              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">Preset: Estresse R$ 11,5k</span>
+            </div>
+          </div>
+
+          <!-- Corpo Dividido: Sidebar de Inputs + Canvas de Outputs -->
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Zona B: Sidebar de Inputs (4 colunas) -->
+            <div class="lg:col-span-4 bg-slate-50 p-5 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-700">Zona B • Painel de Variáveis (X)</span>
+                <span class="text-[10px] font-mono-num px-2 py-0.5 rounded bg-purple-100 text-purple-800">33% largura</span>
+              </div>
+
+              <!-- Bloco Input 1 -->
+              <div class="p-3.5 rounded-xl bg-white border-2 border-purple-400/50 space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-slate-700">Gastos Mensais da Casa (G_casa)</span>
+                  <span class="font-mono-num text-purple-700">R$ 9.000</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="w-5/12 h-full bg-purple-600"></div>
+                </div>
+                <p class="text-[11px] text-slate-500">Controle primário com marcadores de regime no trilho.</p>
+              </div>
+
+              <!-- Bloco Input 2 -->
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-slate-700">Reserva Alvo (R_alvo)</span>
+                  <span class="font-mono-num text-emerald-700">R$ 15.000</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="w-3/5 h-full bg-emerald-600"></div>
+                </div>
+                <p class="text-[11px] text-slate-500">Recalcula automaticamente o empréstimo total (E_total).</p>
+              </div>
+
+              <!-- Bloco Input 3 -->
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-slate-700">Eventos Discretos & Linha</span>
+                  <span class="font-mono-num text-slate-700">Itaú Price</span>
+                </div>
+                <div class="flex gap-1.5 pt-1">
+                  <span class="flex-1 text-center py-1 rounded bg-slate-900 text-white text-[11px] font-bold">Price Fixa</span>
+                  <span class="flex-1 text-center py-1 rounded bg-slate-100 text-slate-600 text-[11px]">SAC</span>
+                  <span class="flex-1 text-center py-1 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">+FGTS M16</span>
+                </div>
+              </div>
+
+              <!-- Rodapé da Sidebar -->
+              <div class="p-3 rounded-xl bg-slate-900 text-white flex justify-between items-center text-xs">
+                <span class="text-slate-400">Excedente Livre (S_mensal):</span>
+                <span class="font-mono-num font-bold text-emerald-400">+ R$ 3.584,52</span>
+              </div>
+            </div>
+
+            <!-- Zona C & D: Área Principal de Leitura (8 colunas) -->
+            <div class="lg:col-span-8 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">Zona C • KPIs de Decisão & Visualizações (Z)</span>
+                <span class="text-[10px] font-mono-num px-2 py-0.5 rounded bg-slate-100 text-slate-700">67% largura</span>
+              </div>
+
+              <!-- Linha de 3 KPIs -->
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Prazo Quitação (T_quit)</span>
+                  <strong class="text-lg font-extrabold text-slate-900 font-mono-num">11 meses</strong>
+                  <span class="text-[10px] text-emerald-600 font-semibold block">Zona Eficiente</span>
+                </div>
+                <div class="p-3 rounded-xl bg-purple-950 text-white">
+                  <span class="text-[10px] font-bold uppercase text-purple-300 block">Custo Líquido (C_liq)</span>
+                  <strong class="text-lg font-extrabold text-white font-mono-num">R$ 685,00</strong>
+                  <span class="text-[10px] text-purple-200 block">Bruto - CDI</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border-2 border-purple-500/40">
+                  <span class="text-[10px] font-bold uppercase text-purple-700 block">Custo Médio / Mês</span>
+                  <strong class="text-lg font-extrabold text-purple-700 font-mono-num">R$ 62/mês</strong>
+                  <span class="text-[10px] text-slate-500 block">Prêmio do seguro</span>
+                </div>
+              </div>
+
+              <!-- Área do Gráfico Principal -->
+              <div class="p-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 h-44 flex flex-col items-center justify-center text-center">
+                <span class="text-xs font-extrabold text-slate-700">Zona D • Canvas de Visualização Interativa (Gráficos 1 a 4 abaixo)</span>
+                <p class="text-[11px] text-slate-500 max-w-md mt-1">Alternância por abas entre Curva de Sensibilidade, Cascata de Dívidas, Teste de Estresse de Bolsas e Comparador Bancário.</p>
+              </div>
+
+              <!-- Zona E: Tabela de Auditoria / Marcos -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-700">Zona E • Matriz Comparativa & Cronograma Mês a Mês</span>
+                <span class="text-[11px] text-purple-700 font-semibold">Clique na linha para fixar cenário ↑</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SEÇÃO 2: OS 4 GRÁFICOS SUGERIDOS PARA O SISTEMA                         -->
+    <!-- ======================================================================= -->
+    <section id="charts-gallery" class="space-y-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700">02 • Biblioteca de Visualizações</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Os 4 Gráficos Recomendados para o Sistema Completo</h2>
+        <p class="text-sm text-slate-600 mt-1">Cada gráfico responde a uma pergunta crítica do modelo financeiro e expõe os pontos de inflexão sem exigir leitura de tabelas extensas.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- GRÁFICO 1: CURVA DE INFLEXÃO (CUSTO DA RESERVA + REGIMES) -->
+        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-purple-100 text-purple-800">Gráfico 1 • Sensibilidade & Regimes</span>
+              <span class="text-[11px] font-mono-num text-slate-400">Eixo X: G_casa | Eixo Y: C_liq</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">Curva de Inflexão do Custo da Reserva com Zonas de Risco</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Destaca visualmente o platô seguro até R$ 9,5k e a aceleração exponencial após os pontos de inflexão.</p>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="canvas-chart-1"></canvas>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-3 text-[11px] text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500/20 border border-emerald-500"></span>Zona Eficiente (≤ R$ 9,5k)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500/20 border border-amber-500"></span>Desaceleração (R$ 10k–11,5k)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500/20 border border-rose-500"></span>Estresse (≥ R$ 11,5k)</span>
+          </div>
+        </article>
+
+        <!-- GRÁFICO 2: CASCATA DE AMORTIZAÇÃO (DEBT AVALANCHE) -->
+        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800">Gráfico 2 • Motor Multi-Dívida</span>
+              <span class="text-[11px] font-mono-num text-slate-400">Horizonte: 0 a 96 meses</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">Cascata de Quitação: Empréstimo Curto → Financiamento Casa</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Mostra a transferência automática dos R$ 5.305/mês para abater o saldo do Itaú assim que o Nubank zera no Mês 11.</p>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="canvas-chart-2"></canvas>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-3 text-[11px] text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-purple-600 rounded"></span>Saldo Empréstimo (Zera M11)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-slate-900 rounded"></span>Saldo Casa c/ Cascata (Zera ~7,5 anos)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 border-b-2 border-dashed border-slate-400"></span>Price sem amortização</span>
+          </div>
+        </article>
+
+        <!-- GRÁFICO 3: TESTE DE ESTRESSE DE RECEBÍVEIS (ATRASO DE BOLSAS) -->
+        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800">Gráfico 3 • Resiliência & Liquidez</span>
+              <span class="text-[11px] font-mono-num text-slate-400">Choque: Atraso Bolsa Mês 3–4</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">Simulação de Choque: Saldo da Reserva em Atraso de Bolsa</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Comprova por que os R$ 15.000 iniciais evitam cheque especial caso um repasse de R$ 13.000 atrase 45 dias.</p>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="canvas-chart-3"></canvas>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-3 text-[11px] text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>Com Reserva R$ 15k (Caixa sempre > 0)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>Sem Reserva (Estouro de -R$ 9.415)</span>
+          </div>
+        </article>
+
+        <!-- GRÁFICO 4: COMPOSIÇÃO DO ORÇAMENTO POR REGIME (EMPILHADO) -->
+        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-sky-100 text-sky-800">Gráfico 4 • Alocação de Renda</span>
+              <span class="text-[11px] font-mono-num text-slate-400">Teto de Receita: R$ 19.000</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">Decomposição dos R$ 19.000/mês por Faixa de Gasto da Casa</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Visualiza a compressão da fatia verde (amortização extra) até o Ponto de Inflexão 3 em R$ 12.585/mês.</p>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="canvas-chart-4"></canvas>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-3 text-[11px] text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-600"></span>Casa</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-900"></span>Itaú</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-purple-600"></span>Nubank</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>Sobra Amortização</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SEÇÃO 3: SISTEMA DE CORES SEMÂNTICAS & BADGES DE REGIME                 -->
+    <!-- ======================================================================= -->
+    <section id="tokens-states" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700">03 • Semântica Visual & Regras de Feedback</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Tokens de Estado para os 4 Regimes Operacionais</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Padrão visual sugerido para badges, alertas e bordas dinâmicas conforme o usuário altera as variáveis de entrada.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">REGIME 1 • EFICIENTE</span>
+          <p class="font-bold text-emerald-950">G_casa ≤ R$ 9.500/mês</p>
+          <p class="text-slate-600 leading-relaxed">Quitação em 10–12m (antes do FGTS). Custo da reserva estável abaixo de R$ 715.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white">INFLEXÃO 1 • ATENÇÃO</span>
+          <p class="font-bold text-amber-950">R$ 10.000 – R$ 10.900/mês</p>
+          <p class="text-slate-600 leading-relaxed">Prazo rompe 1 ano (14–17m). Inclinação da curva de juros dobra de velocidade.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-orange-50/80 border border-orange-300 space-y-2">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-600 text-white">INFLEXÃO 2 • ESTRESSE</span>
+          <p class="font-bold text-orange-950">R$ 11.000 – R$ 12.500/mês</p>
+          <p class="text-slate-600 leading-relaxed">Prazo ultrapassa Mar/2028 (18–39m). Exige injeção dos R$ 17k de FGTS para quitar.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-300 space-y-2">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">INFLEXÃO 3 • CRÍTICO</span>
+          <p class="font-bold text-rose-950">G_casa ≥ R$ 12.585/mês</p>
+          <p class="text-slate-600 leading-relaxed">S_mensal ≤ 0. Amortização extra zera e o contrato corre os 48 meses integrais.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function setupCanvas(id, heightPx = 240) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return null;
+      const dpr = window.devicePixelRatio || 1;
+      const width = canvas.parentElement.getBoundingClientRect().width || 480;
+      canvas.width = width * dpr;
+      canvas.height = heightPx * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${heightPx}px`;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, width, height: heightPx };
+    }
+
+    function formatK(val) {
+      if (Math.abs(val) >= 1000) return `R$ ${(val / 1000).toFixed(0)}k`;
+      return `R$ ${Math.round(val)}`;
+    }
+
+    // -------------------------------------------------------------------------
+    // GRÁFICO 1: CURVA DE INFLEXÃO COM ZONAS DE REGIME
+    // -------------------------------------------------------------------------
+    function drawChart1() {
+      const env = setupCanvas('canvas-chart-1', 240);
+      if (!env) return;
+      const { ctx, width, height } = env;
+      const pad = { top: 20, right: 20, bottom: 28, left: 52 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      const data = [];
+      for (let g = 7000; g <= 12500; g += 250) {
+        const surplus = 19000 - (g + 4695 + 1720.48);
+        let bal = 51200, totInt = 0, months = 0;
+        for (let m = 1; m <= 48; m++) {
+          if (bal <= 0.01) break;
+          months = m;
+          const intr = bal * 0.0195;
+          totInt += intr;
+          bal = Math.max(0, bal + intr - 1720.48 - Math.max(0, surplus));
+        }
+        const gross = totInt * (15000 / 51200) + 15000 * 0.0338;
+        const cdi = 15000 * (Math.pow(1.0088, months) - 1);
+        data.push({ g, net: Math.max(0, gross - cdi), months });
+      }
+
+      const maxY = 1500;
+      const getX = g => pad.left + ((g - 7000) / (12500 - 7000)) * plotW;
+      const getY = y => pad.top + plotH - (y / maxY) * plotH;
+
+      // Faixas verticais de regime
+      const x9500 = getX(9500);
+      const x11500 = getX(11500);
+
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.09)';
+      ctx.fillRect(pad.left, pad.top, x9500 - pad.left, plotH);
+
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.10)';
+      ctx.fillRect(x9500, pad.top, x11500 - x9500, plotH);
+
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.10)';
+      ctx.fillRect(x11500, pad.top, width - pad.right - x11500, plotH);
+
+      // Grid Y
+      ctx.font = '500 10px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      [0, 500, 1000, 1500].forEach(v => {
+        const y = getY(v);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(width - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(`R$ ${v}`, pad.left - 6, y);
+      });
+
+      // Labels X
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      [7000, 8000, 9000, 10000, 11000, 12000].forEach(g => {
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(`R$ ${g / 1000}k`, getX(g), height - pad.bottom + 8);
+      });
+
+      // Linha da curva
+      ctx.strokeStyle = '#7e22ce';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      data.forEach((d, i) => {
+        const x = getX(d.g), y = getY(d.net);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Marcadores de inflexão
+      [9000, 11000, 12500].forEach(gTarget => {
+        const pt = data.find(d => d.g === gTarget);
+        if (!pt) return;
+        const cx = getX(pt.g), cy = getY(pt.net);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#7e22ce';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#1e1b4b';
+        ctx.font = '700 10px Inter, sans-serif';
+        ctx.textAlign = gTarget === 12500 ? 'right' : 'center';
+        ctx.fillText(`R$ ${Math.round(pt.net)} (${pt.months}m)`, cx, cy - 16);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // GRÁFICO 2: CASCATA DE AMORTIZAÇÃO MULTI-DÍVIDA
+    // -------------------------------------------------------------------------
+    function drawChart2() {
+      const env = setupCanvas('canvas-chart-2', 240);
+      if (!env) return;
+      const { ctx, width, height } = env;
+      const pad = { top: 20, right: 20, bottom: 28, left: 52 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      const maxMonths = 96;
+      const maxY = 440000;
+      const getX = m => pad.left + (m / maxMonths) * plotW;
+      const getY = v => pad.top + plotH - (v / maxY) * plotH;
+
+      // Simulação da cascata
+      let balLoan = 51200;
+      let balHouseCascade = 416000;
+      let balHousePure = 416000;
+      const rItau = Math.pow(1.1325, 1 / 12) - 1;
+      const pmtItau = 4602; // principal + juros sem seguros
+
+      const ptsLoan = [{ m: 0, v: balLoan }];
+      const ptsHouseC = [{ m: 0, v: balHouseCascade }];
+      const ptsHouseP = [{ m: 0, v: balHousePure }];
+
+      for (let m = 1; m <= maxMonths; m++) {
+        // Price pura
+        balHousePure = Math.max(0, balHousePure * (1 + rItau) - pmtItau);
+
+        // Cascata
+        let extraForHouse = 0;
+        if (balLoan > 0) {
+          const due = balLoan * 1.0195;
+          const pay = 1720.48 + 3584.52;
+          if (due <= pay) {
+            extraForHouse = pay - due;
+            balLoan = 0;
+          } else {
+            balLoan = due - pay;
+          }
+        } else {
+          extraForHouse = 5305.00;
+        }
+        if (m === 16) extraForHouse += 17000; // FGTS Mar/2028
+
+        if (balHouseCascade > 0) {
+          balHouseCascade = Math.max(0, balHouseCascade * (1 + rItau) - pmtItau - extraForHouse);
+        }
+
+        ptsLoan.push({ m, v: balLoan });
+        ptsHouseC.push({ m, v: balHouseCascade });
+        ptsHouseP.push({ m, v: balHousePure });
+      }
+
+      // Grid Y
+      ctx.font = '500 10px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      [0, 150000, 300000, 416000].forEach(v => {
+        const y = getY(v);
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(width - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(formatK(v), pad.left - 6, y);
+      });
+
+      // Eixo X
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      [0, 12, 24, 48, 72, 96].forEach(m => {
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(`M${m}`, getX(m), height - pad.bottom + 8);
+      });
+
+      // Linha 1: Price Pura (tracejada)
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ptsHouseP.forEach((p, i) => i === 0 ? ctx.moveTo(getX(p.m), getY(p.v)) : ctx.lineTo(getX(p.m), getY(p.v)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Linha 2: Casa com Cascata
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ptsHouseC.forEach((p, i) => i === 0 ? ctx.moveTo(getX(p.m), getY(p.v)) : ctx.lineTo(getX(p.m), getY(p.v)));
+      ctx.stroke();
+
+      // Linha 3: Empréstimo Nubank
+      ctx.strokeStyle = '#9333ea';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ptsLoan.forEach((p, i) => i === 0 ? ctx.moveTo(getX(p.m), getY(p.v)) : ctx.lineTo(getX(p.m), getY(p.v)));
+      ctx.stroke();
+
+      // Anotação Mês 11
+      const x11 = getX(11);
+      ctx.strokeStyle = 'rgba(147, 51, 234, 0.35)';
+      ctx.beginPath();
+      ctx.moveTo(x11, pad.top);
+      ctx.lineTo(x11, pad.top + plotH);
+      ctx.stroke();
+      ctx.fillStyle = '#7e22ce';
+      ctx.font = '700 10px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('M11: Nubank zerado → Cascata inicia', x11 + 5, pad.top + 8);
+    }
+
+    // -------------------------------------------------------------------------
+    // GRÁFICO 3: CHOQUE DE ATRASO DE BOLSA (COM VS SEM RESERVA)
+    // -------------------------------------------------------------------------
+    function drawChart3() {
+      const env = setupCanvas('canvas-chart-3', 240);
+      if (!env) return;
+      const { ctx, width, height } = env;
+      const pad = { top: 20, right: 20, bottom: 28, left: 54 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      // Meses 1 a 6, atraso de R$ 13.000 no Mês 3 (recebido no Mês 4)
+      const labels = ['M0', 'M1', 'M2', 'M3 (Atraso)', 'M4 (Repasse)', 'M5', 'M6'];
+      const withRes = [15000, 15132, 15265, 2265, 15385, 15520, 15656];
+      const noRes = [0, 0, 0, -9415, 0, 0, 0];
+
+      const minY = -12000;
+      const maxY = 18000;
+      const getX = idx => pad.left + (idx / (labels.length - 1)) * plotW;
+      const getY = v => pad.top + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+      // Grid Y
+      ctx.font = '500 10px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      [-10000, 0, 10000, 15000].forEach(v => {
+        const y = getY(v);
+        ctx.strokeStyle = v === 0 ? '#64748b' : '#f1f5f9';
+        ctx.lineWidth = v === 0 ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(width - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = v < 0 ? '#e11d48' : '#64748b';
+        ctx.fillText(formatK(v), pad.left - 6, y);
+      });
+
+      // Labels X
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      labels.forEach((lbl, i) => {
+        ctx.fillStyle = i === 3 ? '#d97706' : '#64748b';
+        ctx.font = i === 3 ? '700 10px Inter, sans-serif' : '500 10px Inter, sans-serif';
+        ctx.fillText(lbl, getX(i), height - pad.bottom + 8);
+      });
+
+      // Linha Sem Reserva
+      ctx.strokeStyle = '#e11d48';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      noRes.forEach((v, i) => i === 0 ? ctx.moveTo(getX(i), getY(v)) : ctx.lineTo(getX(i), getY(v)));
+      ctx.stroke();
+
+      // Linha Com Reserva
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      withRes.forEach((v, i) => i === 0 ? ctx.moveTo(getX(i), getY(v)) : ctx.lineTo(getX(i), getY(v)));
+      ctx.stroke();
+
+      // Pontos no Mês 3
+      [ { v: withRes[3], c: '#059669', txt: '+R$ 2.265 (Protegido)' },
+        { v: noRes[3], c: '#e11d48', txt: '-R$ 9.415 (Descoberto)' }
+      ].forEach(pt => {
+        const cx = getX(3), cy = getY(pt.v);
+        ctx.fillStyle = pt.c;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '700 10px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(pt.txt, cx + 8, cy - 5);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // GRÁFICO 4: BARRAS EMPILHADAS DO ORÇAMENTO MENSAL (R$ 19k)
+    // -------------------------------------------------------------------------
+    function drawChart4() {
+      const env = setupCanvas('canvas-chart-4', 240);
+      if (!env) return;
+      const { ctx, width, height } = env;
+      const pad = { top: 20, right: 20, bottom: 28, left: 52 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      const scenarios = [8000, 9000, 10000, 11000, 12000];
+      const maxY = 20000;
+      const getY = v => pad.top + plotH - (v / maxY) * plotH;
+      const barW = Math.min(46, (plotW / scenarios.length) * 0.56);
+
+      // Grid Y
+      ctx.font = '500 10px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      [0, 5000, 10000, 15000, 19000].forEach(v => {
+        const y = getY(v);
+        ctx.strokeStyle = v === 19000 ? '#94a3b8' : '#f1f5f9';
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(width - pad.right, y);
+        ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(formatK(v), pad.left - 6, y);
+      });
+
+      scenarios.forEach((house, idx) => {
+        const slotW = plotW / scenarios.length;
+        const x = pad.left + idx * slotW + (slotW - barW) / 2;
+        const itau = 4695;
+        const nubank = 1720.48;
+        const surplus = Math.max(0, 19000 - house - itau - nubank);
+
+        const segs = [
+          { val: house, color: '#475569' },
+          { val: itau, color: '#0f172a' },
+          { val: nubank, color: '#7e22ce' },
+          { val: surplus, color: '#10b981' }
+        ];
+
+        let acc = 0;
+        segs.forEach(s => {
+          const yTop = getY(acc + s.val);
+          const yBot = getY(acc);
+          ctx.fillStyle = s.color;
+          ctx.fillRect(x, yTop, barW, Math.max(0, yBot - yTop));
+          acc += s.val;
+        });
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = house === 9000 ? '#7e22ce' : '#64748b';
+        ctx.font = house === 9000 ? '800 10px Inter, sans-serif' : '500 10px Inter, sans-serif';
+        ctx.fillText(`R$ ${house / 1000}k`, x + barW / 2, height - pad.bottom + 8);
+      });
+    }
+
+    function drawAllCharts() {
+      drawChart1();
+      drawChart2();
+      drawChart3();
+      drawChart4();
+    }
+
+    window.addEventListener('DOMContentLoaded', drawAllCharts);
+    window.addEventListener('resize', drawAllCharts);
+  </script>
+</body>
+</html>
